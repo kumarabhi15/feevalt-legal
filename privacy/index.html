@@ -275,7 +275,7 @@
   <section>
     <h2>3. When data leaves your device</h2>
     <p>The following describes every situation in which data may leave your device or is stored on our servers. FeeValt uses two separate Google Cloud services: Firebase (Authentication, Firestore, and Cloud Functions) for account sign-in, saving your list to your account, and the referral program described below, and a separate relay Cloud Function, in a different Google Cloud project running in the us-central1 region, used only to forward invoice-scanning requests to Google's Gemini API. Firestore and Cloud Functions are hosted in the asia-south1 region in Mumbai; Firebase Authentication is not tied to a region. Outside of these, no other database or backend is used.</p>
-    <p>Your list is stored in Mumbai. Some services run elsewhere: Google's sign-in service processes your sign-in in Google data centres that may be outside India; crash reports go to Google Crashlytics, which processes them globally; usage statistics follow Google's own terms. When the app starts it also loads its fonts from Google's font servers, so your IP address reaches Google for that request.</p>
+    <p>Your list is stored in Mumbai. Some services run elsewhere: Google's sign-in service processes your sign-in in Google data centres that may be outside India; crash reports go to Google Crashlytics, which processes them globally; usage statistics follow Google's own terms.</p>
 
     <div class="flow-card">
       <div class="flow-card-title">
