@@ -209,12 +209,13 @@
   <div class="hero">
     <div class="hero-label">Legal</div>
     <h1 class="hero-title">Privacy Policy</h1>
+    <!-- TODO: set both dates to the publish day before publishing (copy bundle v2, rule 0). -->
     <p class="hero-meta">Effective date: 26 September 2026 &nbsp;·&nbsp; Last updated: 26 September 2026</p>
   </div>
 
   <!-- Core commitment callout -->
   <div class="callout">
-    <p><strong>The short version:</strong> Your subscription and plan data stays on your device and never leaves it, except when you explicitly scan an invoice. Using FeeValt does require signing in with your Google account, and your account identity, referral activity, and any rewards you earn are stored on our servers — Sections 2, 3, 6 and 9 below describe exactly what's kept, for how long, and what's removed if you delete your account.</p>
+    <p><strong>The short version:</strong> Your subscriptions and recharge plans are saved on your phone. Once you sign in with Google they are also saved to your FeeValt account, stored with Google Cloud Firestore in Mumbai, India. Using FeeValt does require signing in with your Google account, and your account identity, referral activity, and any rewards you earn are stored on our servers — Sections 2, 3, 6 and 9 below describe exactly what's kept, for how long, and what's removed if you delete your account.</p>
   </div>
 
   <!-- 1. Who we are -->
@@ -228,11 +229,16 @@
   <section>
     <h2>2. What data FeeValt collects</h2>
 
-    <h3>Data stored only on your device</h3>
-    <p>All of the following is stored exclusively in an on-device local database. It never leaves your phone unless you choose to export or back it up yourself.</p>
+    <h3>Your subscriptions and recharge plans</h3>
+    <p>Your subscriptions and recharge plans are saved on your phone. Once you sign in with Google they are also saved to your FeeValt account, so they are on your other phones and come back if you reinstall FeeValt or change phone. This copy is stored with Google Cloud Firestore in Mumbai, India. If you are not signed in, nothing is sent to the account.</p>
     <ul>
       <li>Subscription details: service name, amount, currency, billing cycle, renewal date, category</li>
       <li>Recharge and plan details: provider (Airtel, Jio, Vi), plan type, activation date, included OTT benefits</li>
+    </ul>
+
+    <h3>Data stored only on your device</h3>
+    <p>The following is stored only in an on-device local database and is not saved to your account.</p>
+    <ul>
       <li>App settings: default currency, reminder time, selected telecom circle</li>
       <li>Savings history: a record of services you've confirmed cancelling and the estimated savings</li>
       <li>Historical monthly spend totals</li>
@@ -242,6 +248,7 @@
     <h3>Data associated with your account</h3>
     <p>The first time you open FeeValt, an anonymous account identifier is created for you automatically. You're then required to sign in with your Google account, which links your Google identity to that identifier — there's no way to use FeeValt without completing this step.</p>
     <p>Firebase Authentication (Google's identity service, which we use to run FeeValt's account system) stores, as part of your account: the email address, display name, and profile photo URL associated with your Google account, your Google provider ID, and your account's creation and last-sign-in times. FeeValt's own code does not separately copy or store your Google email address anywhere; the only copy of it is held by Firebase Authentication on our behalf.</p>
+    <p>When you sign in with Google, FeeValt receives your name, email address and profile photo. Your name is shown to people in your household, if you join one (Section 3). Your email address is not shown to them.</p>
     <p>Alongside this, every account — whether or not you ever refer anyone — gets a small server-side record in our database (Firestore), containing: your account's creation date, a referral code generated for you, and your current entitlement status (for example, whether you're on the free plan or have unlocked premium features). If you refer other users or make a purchase, additional fields track that activity, described in Section 3.</p>
 
     <h3>Reward email, if a referral earns you a voucher</h3>
@@ -267,7 +274,16 @@
   <!-- 3. Third-party data flows -->
   <section>
     <h2>3. When data leaves your device</h2>
-    <p>The following describes every situation in which data may leave your device or is stored on our servers. FeeValt uses two separate Google Cloud services: Firebase (Authentication, Firestore, and Cloud Functions, hosted in the asia-south1 region in Mumbai) for account sign-in and the referral program described below, and a separate relay Cloud Function, in a different Google Cloud project running in the us-central1 region, used only to forward invoice-scanning requests to Google's Gemini API. Outside of these, no other database or backend is used.</p>
+    <p>The following describes every situation in which data may leave your device or is stored on our servers. FeeValt uses two separate Google Cloud services: Firebase (Authentication, Firestore, and Cloud Functions, hosted in the asia-south1 region in Mumbai) for account sign-in, saving your list to your account, and the referral program described below, and a separate relay Cloud Function, in a different Google Cloud project running in the us-central1 region, used only to forward invoice-scanning requests to Google's Gemini API. Outside of these, no other database or backend is used.</p>
+    <p>Your list is stored in Mumbai. Some services run elsewhere: Google's sign-in service processes your sign-in in Google data centres that may be outside India; crash reports go to Google Crashlytics, which processes them globally; usage statistics follow Google's own terms. When the app starts it also loads its fonts from Google's font servers, so your IP address reaches Google for that request.</p>
+
+    <div class="flow-card">
+      <div class="flow-card-title">
+        Your subscriptions and recharge plans
+        <span class="badge badge-auto">Automatic, once you sign in</span>
+      </div>
+      <p>Once you sign in with Google, your subscriptions and recharge plans are also saved to your FeeValt account, so they are on your other phones and come back if you reinstall FeeValt or change phone. This copy is stored with Google Cloud Firestore in Mumbai, India. If you are not signed in, nothing is sent to the account.</p>
+    </div>
 
     <div class="flow-card">
       <div class="flow-card-title">
@@ -283,7 +299,7 @@
         <span class="badge badge-opt">Opt-in only</span>
       </div>
       <p>If you tap "Scan an invoice", the PDF you select is sent to Google's Gemini AI service (<code>gemini-3.6-flash</code>) to extract the service name, amount, currency, billing cycle, and renewal date. Nothing else is included in the request: no other subscription data, no account identifier. This happens only when you explicitly trigger it; FeeValt never sends invoices automatically or in the background.</p>
-      <p>The request does not go directly from your device to Google. It passes through a small relay service we operate (a separate Google Cloud Function, described above), whose only purpose is to keep our Gemini API credential off your device rather than compiled into the app, where it could otherwise be extracted. This relay is designed only to forward the request to Gemini and return Gemini's response, without logging, storing, or retaining the PDF or the extracted result. Google's own use of data sent to Gemini is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+      <p>When you scan an invoice, the PDF is sent through FeeValt's server in the United States (the relay described above, which keeps our Gemini API credential off your device) to Google's Gemini API, which reads it and returns the details. FeeValt does not store the file and it is not saved to your account. <!-- TODO: CONFIRM the Gemini project is on a billed account before publishing --> We use Gemini under Google's paid terms: Google does not use this content to improve its products, but it keeps logs of requests and responses for a limited time for policy and legal reasons, and these logs may be stored in any country.</p>
     </div>
 
     <div class="flow-card">
@@ -353,10 +369,26 @@
 
     <div class="flow-card">
       <div class="flow-card-title">
-        Android Auto Backup
-        <span class="badge badge-auto">OS-level, if enabled by you</span>
+        Android backup
+        <span class="badge badge-opt">Turned off</span>
       </div>
-      <p>Android's built-in backup system may copy your app's local data to your Google account if you have device backup enabled. This is controlled entirely by Android and your Google account settings. FeeValt does not initiate or control this process. Refer to <a href="https://support.google.com/android/answer/2819582" target="_blank" rel="noopener">Google's backup documentation</a> for details.</p>
+      <p>FeeValt turns off Android's automatic backup, so nothing from FeeValt is copied to your Google Drive backup. If you reinstall or change phone, sign in and your list is restored from your account.</p>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-card-title">
+        Household
+        <span class="badge badge-opt">Only if you join one</span>
+      </div>
+      <p>If you join a household (up to 6 people, joined with an invite code you share), the other members can see your display name, and the full details of every subscription you mark as shared: its name, amount, currency, billing cycle, renewal and trial dates, reminder settings, plan details and cancellation link, but not an attached invoice file. Items you have not shared, and the rest of your account, are not visible to them. Names and links are text you type, so do not put personal details in them if you share the item. When you leave a household, or an account is deleted, access ends straight away, but copies already stored on another member's phone are not recalled.</p>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-card-title">
+        Aggregate statistics
+        <span class="badge badge-auto">Counts only</span>
+      </div>
+      <p>We may count how many people use each service, for example how many people track Netflix, so that we can add services that are missing from our list and share general findings. We use only counts. We do not publish what any one person tracks and we do not publish names that people typed themselves. Amounts are used only as totals for a whole category. Deleted accounts are not counted.</p>
     </div>
   </section>
 
@@ -368,7 +400,7 @@
       <li><strong>Notifications</strong>: to deliver renewal and expiry reminders you set up</li>
       <li><strong>Exact alarms</strong>: so reminders fire at the precise time you chose, not at an approximate window</li>
       <li><strong>Boot receiver</strong>: so scheduled reminders survive a device reboot</li>
-      <li><strong>Internet</strong>: for account sign-in, brand-logo lookups, and, when you use it, invoice scanning via Gemini</li>
+      <li><strong>Internet</strong>: for account sign-in, saving your list to your account, brand-logo lookups, and, when you use it, invoice scanning via Gemini</li>
       <li><strong>Ignore battery optimisations</strong>: optional, user-triggered from Settings, needed on some Android OEMs (Xiaomi, Realme, Oppo, Vivo) that aggressively kill background processes and would otherwise block reminders</li>
     </ul>
     <p>FeeValt does not request location, camera, microphone, contacts, or broad storage permissions.</p>
@@ -385,7 +417,7 @@
     <h2>6. Your controls and data deletion</h2>
 
     <h3>Manual export</h3>
-    <p>You can export all your data at any time from Settings → "Save to Drive" or "Email backup to myself". The export is a JSON file you save or send wherever you choose. FeeValt does not upload it anywhere.</p>
+    <p>You can export your subscriptions as a CSV file from Settings.</p>
 
     <h3>Deleting your account</h3>
     <p>Go to Settings → "Delete my account" to permanently delete your FeeValt account. You'll see a confirmation dialog — you don't need to sign in again, since the app already has your active, signed-in session.</p>
@@ -393,8 +425,10 @@
     <ul>
       <li>Removes your Google sign-in identity from Firebase Authentication (email, display name, profile photo)</li>
       <li>Removes your reward email address, if you provided one</li>
-      <li>Clears all locally stored data on your device — the same data "Delete everything" removes, described below — and resets your device's premium and sign-in status</li>
+      <li>Deletes the subscriptions and plans saved to your account, and your profile, straight away</li>
+      <li>Clears your list and the rest of FeeValt's data on this phone, and resets your device's premium and sign-in status</li>
     </ul>
+    <p>You can also delete your account on our website. If you delete from the website, the list on your phone is cleared the next time you open FeeValt and it can confirm your account is gone.</p>
     <p>The following is disconnected from your Google identity but retained for up to 90 days afterward, primarily to allow us to investigate potential abuse of the referral and reward system, after which it is permanently deleted:</p>
     <ul>
       <li>Your account's internal record — creation date, entitlement status, referral history. Your referral code is deactivated immediately, though the underlying record is kept for this period</li>
@@ -403,17 +437,17 @@
     </ul>
     <p>If you were part of a referral where a reward to the other person hasn't yet been paid or refunded, the record of that referral may be retained slightly longer than 90 days, until that reward reaches a final state, so the other person isn't denied a reward they've earned because you deleted your account.</p>
     <p>Reward vouchers paid out through your account are handled a little differently: rather than deleting the record entirely, we keep the amount, date, and status for our own bookkeeping, with the identifying link to your account removed after 90 days.</p>
-    <p>Two things this doesn't reach: reward voucher notification emails already sent to our own inbox (Section 3) aren't automatically deleted, since we have no way to recall an email once sent; and technical server logs, which include your internal account identifier but never your email, are kept under our cloud provider's standard logging retention for operational and security purposes. If you made a purchase through Google Play, Google separately retains its own transaction records under Google's privacy policy, independent of anything described here.</p>
+    <p>Two things this doesn't reach: reward voucher notification emails already sent to our own inbox (Section 3) aren't automatically deleted, since we have no way to recall an email once sent; and technical server logs, which can contain your account ID (never your email) for up to 30 days. If you made a purchase through Google Play, Google separately retains its own transaction records under Google's privacy policy, independent of anything described here.</p>
     <p>If you're unable to use the app — for example, you've already uninstalled it — contact us at <a href="mailto:care@feevalt.com">care@feevalt.com</a> and we'll process your account deletion manually.</p>
 
     <h3>Analytics and crash reporting are on by default</h3>
     <p>To be direct about this: FeeValt does not currently offer a toggle to turn off Firebase Analytics or Crashlytics. Both are active from your first launch, in every build, including for anyone doing testing or development. Uninstalling the app is currently the only way to stop this collection. We may add an in-app opt-out in a future update; if we do, this section will be updated to reflect it.</p>
 
-    <h3>Delete all data (device only)</h3>
-    <p>Settings → "Delete everything" removes all locally stored data from your device immediately: subscriptions, plans, savings history, spend history, lapsed-plan records, and all preferences. Unlike account deletion above, this does not delete your FeeValt account or sign you out — it's useful if you want to reset your local data while continuing to use the app. This action is permanent and cannot be undone.</p>
+    <h3>Delete all my data</h3>
+    <p>Settings → "Delete all my Data" permanently removes all your subscriptions from this phone and from your account, and resets the settings on this phone. You stay signed in and your account is not deleted; delete your account to remove those too. This cannot be undone.</p>
 
     <h3>Uninstalling the app</h3>
-    <p>Uninstalling FeeValt removes all local data but does not delete your account. If Android Auto Backup was enabled on your device, a copy of your local data may exist in your Google account; you can delete it through Android's backup settings. To delete your account itself, use "Delete my account" above, or contact us if you've already uninstalled the app.</p>
+    <p>Uninstalling FeeValt removes all local data but does not delete your account. FeeValt turns off Android's automatic backup, so nothing from FeeValt is copied to your Google Drive backup. If you reinstall or change phone, sign in and your list is restored from your account. To delete your account itself, use "Delete my account" above, or contact us if you've already uninstalled the app.</p>
   </section>
 
   <!-- 7. Purchases and monetisation -->
@@ -431,8 +465,9 @@
   <!-- 9. Data retention -->
   <section>
     <h2>9. Data retention</h2>
-    <p>Data stored only on your device (subscriptions, plans, savings history, and so on) is retained there for as long as you use the app or until you delete it — see Section 6.</p>
-    <p>Data tied to your account is handled separately. Your Google sign-in identity and reward email are retained for as long as your account exists, and removed immediately if you delete it. Referral and purchase records tied to your account are retained while your account is active and, if you delete your account, for up to 90 days afterward (longer in the specific case described in Section 6, where a reward owed to another user hasn't yet been resolved), then permanently deleted. Reward vouchers paid through your account are retained in anonymised form after that period, for bookkeeping, as described in Section 6. Reward voucher notification emails already sent to our own inbox, and our servers' technical logs, are retained on the schedules described in Sections 3 and 6, independent of account deletion.</p>
+    <p>Your subscriptions and plans are kept on your phone, and in your account once you sign in, until you delete them or your account — see Section 6. Data stored only on your device (savings history, settings, and so on) is kept there for as long as you use the app or until you delete it.</p>
+    <p>When you delete your account in the app or on our website, the subscriptions and plans saved to your account, your profile and your sign-in are deleted straight away. If you delete from the website, the list on your phone is cleared the next time you open FeeValt and it can confirm your account is gone. We keep a minimal account record for up to 90 days: your account ID, when you joined, your referral code and referral relationships, your reward and subscription status. After that it is removed. Paid reward vouchers stay as accounting records without your account ID (amount, date and status). Server logs can contain your account ID for up to 30 days. Google Play keeps its own purchase records under its own terms.</p>
+    <p>A referral whose reward to another user hasn't yet been resolved may be kept longer, as described in Section 6. Reward voucher notification emails already sent to our own inbox are not recalled.</p>
   </section>
 
   <!-- 10. Security -->
@@ -444,7 +479,7 @@
   <!-- 11. Third-party services -->
   <section>
     <h2>11. Third-party services</h2>
-    <p>FeeValt's account, referral, and reward-notification features are built on Firebase Authentication, Firestore, and Cloud Functions (all part of Google Cloud, hosted in the asia-south1 region). Invoice scanning uses a separate Google Cloud Function (us-central1) that relays requests to Google's Gemini API. Reward voucher notifications are sent through Zoho Mail. These providers process data on our behalf under their own respective privacy and security terms; we don't sell or share your data with them beyond what's needed to operate FeeValt.</p>
+    <p>FeeValt's account, list-saving, referral, and reward-notification features are built on Firebase Authentication, Firestore, and Cloud Functions (all part of Google Cloud, hosted in the asia-south1 region). Invoice scanning uses a separate Google Cloud Function (us-central1) that relays requests to Google's Gemini API. Reward voucher notifications are sent through Zoho Mail. These providers process data on our behalf under their own respective privacy and security terms; we don't sell or share your data with them beyond what's needed to operate FeeValt.</p>
     <p>FeeValt's app includes links to third-party websites (cancellation pages, provider recharge pages). Visiting those sites is subject to their own privacy policies. FeeValt is not responsible for the content or privacy practices of those sites.</p>
     <p>The FeeValt website is hosted on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Pages</a> (GitHub's privacy policy applies to hosting). The domain is managed via <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> (Cloudflare's privacy policy applies to DNS and network traffic).</p>
   </section>

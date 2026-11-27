@@ -103,12 +103,13 @@
       <li><b>Your reward email</b> — the address any referral voucher would have been sent
         to.</li>
     </ul>
-    <p><b>The data on your phone is not cleared by deleting your account here.</b> Your
-      subscriptions, recharge plans, savings history and settings stay on the phone as they
-      are. The next time you open FeeValt, it carries on with a new account that is not
-      linked to your Google account, still holding that same data. To clear what's on your
-      phone too, open FeeValt and use <b>Settings → Delete all my Data</b>, or uninstall
-      the app.</p>
+    <p>When you delete your account in the app or on our website, the subscriptions and plans
+      saved to your account, your profile and your sign-in are deleted straight away. If you
+      delete from the website, the list on your phone is cleared the next time you open
+      FeeValt and it can confirm your account is gone.</p>
+    <p><b>The data on your phone:</b> the app clears the same data from your phone when it can
+      confirm your account is gone. This happens the next time you open FeeValt on that
+      phone.</p>
   </div>
 
   <div class="card keep">
@@ -261,9 +262,10 @@ el('btn-delete').addEventListener('click', async () => {
     await signOut(auth).catch(() => {});
     el('step-confirm').classList.add('hidden');
     show('ok', 'Your account has been deleted',
-      'Your FeeValt sign-in and reward email have been removed. The data on '
-      + 'your phone is not affected: to clear it, use Settings → Delete all '
-      + 'my Data in the app, or uninstall FeeValt.');
+      'Your FeeValt sign-in, reward email and the subscriptions and plans '
+      + 'saved to your account have been removed. The list on your phone is '
+      + 'cleared the next time you open FeeValt and it can confirm your '
+      + 'account is gone.');
   } catch (err) {
     // Nothing is deleted unless the call succeeded — the function does the
     // Firestore redaction before removing the sign-in identity, so a failure
