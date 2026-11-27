@@ -274,7 +274,7 @@
   <!-- 3. Third-party data flows -->
   <section>
     <h2>3. When data leaves your device</h2>
-    <p>The following describes every situation in which data may leave your device or is stored on our servers. FeeValt uses two separate Google Cloud services: Firebase (Authentication, Firestore, and Cloud Functions, hosted in the asia-south1 region in Mumbai) for account sign-in, saving your list to your account, and the referral program described below, and a separate relay Cloud Function, in a different Google Cloud project running in the us-central1 region, used only to forward invoice-scanning requests to Google's Gemini API. Outside of these, no other database or backend is used.</p>
+    <p>The following describes every situation in which data may leave your device or is stored on our servers. FeeValt uses two separate Google Cloud services: Firebase (Authentication, Firestore, and Cloud Functions) for account sign-in, saving your list to your account, and the referral program described below, and a separate relay Cloud Function, in a different Google Cloud project running in the us-central1 region, used only to forward invoice-scanning requests to Google's Gemini API. Firestore and Cloud Functions are hosted in the asia-south1 region in Mumbai; Firebase Authentication is not tied to a region. Outside of these, no other database or backend is used.</p>
     <p>Your list is stored in Mumbai. Some services run elsewhere: Google's sign-in service processes your sign-in in Google data centres that may be outside India; crash reports go to Google Crashlytics, which processes them globally; usage statistics follow Google's own terms. When the app starts it also loads its fonts from Google's font servers, so your IP address reaches Google for that request.</p>
 
     <div class="flow-card">
@@ -282,7 +282,7 @@
         Your subscriptions and recharge plans
         <span class="badge badge-auto">Automatic, once you sign in</span>
       </div>
-      <p>Once you sign in with Google, your subscriptions and recharge plans are also saved to your FeeValt account, so they are on your other phones and come back if you reinstall FeeValt or change phone. This copy is stored with Google Cloud Firestore in Mumbai, India. If you are not signed in, nothing is sent to the account.</p>
+      <p>Once you sign in with Google, your list is also saved to your FeeValt account, as described under "Your subscriptions and recharge plans" in Section 2.</p>
     </div>
 
     <div class="flow-card">
@@ -479,7 +479,7 @@
   <!-- 11. Third-party services -->
   <section>
     <h2>11. Third-party services</h2>
-    <p>FeeValt's account, list-saving, referral, and reward-notification features are built on Firebase Authentication, Firestore, and Cloud Functions (all part of Google Cloud, hosted in the asia-south1 region). Invoice scanning uses a separate Google Cloud Function (us-central1) that relays requests to Google's Gemini API. Reward voucher notifications are sent through Zoho Mail. These providers process data on our behalf under their own respective privacy and security terms; we don't sell or share your data with them beyond what's needed to operate FeeValt.</p>
+    <p>FeeValt's account, list-saving, referral, and reward-notification features are built on Firebase Authentication, Firestore, and Cloud Functions (all part of Google Cloud). Firestore and Cloud Functions are hosted in the asia-south1 region in Mumbai; Firebase Authentication is not tied to a region. Invoice scanning uses a separate Google Cloud Function (us-central1) that relays requests to Google's Gemini API. Reward voucher notifications are sent through Zoho Mail. These providers process data on our behalf under their own respective privacy and security terms; we don't sell or share your data with them beyond what's needed to operate FeeValt.</p>
     <p>FeeValt's app includes links to third-party websites (cancellation pages, provider recharge pages). Visiting those sites is subject to their own privacy policies. FeeValt is not responsible for the content or privacy practices of those sites.</p>
     <p>The FeeValt website is hosted on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Pages</a> (GitHub's privacy policy applies to hosting). The domain is managed via <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> (Cloudflare's privacy policy applies to DNS and network traffic).</p>
   </section>
