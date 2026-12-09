@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FeeValt — Stop Paying For What You Forgot</title>
-<meta name="description" content="FeeValt tracks your subscriptions and recharge plans, catches what overlaps, and helps you stop paying twice. Privacy-first, offline-first. Coming soon to India.">
+<meta name="description" content="FeeValt tracks your subscriptions and recharge plans, catches what overlaps, and helps you stop paying twice. Privacy-first. Coming soon to India.">
 <link rel="icon" type="image/png" href="assets/logo-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,16 +103,6 @@
   .brand-mark img{
     width:100%; height:100%; object-fit:cover;
   }
-  .nav-cta{
-    background:var(--ink);
-    color:var(--paper);
-    padding:11px 22px;
-    border-radius:100px;
-    font-weight:600;
-    font-size:14.5px;
-    transition:transform .2s ease, background .2s ease;
-  }
-  .nav-cta:hover{ transform:translateY(-1px); background:#000; }
 
   /* HERO */
   .hero{
@@ -156,52 +146,6 @@
     color:var(--ink-soft);
     max-width:460px;
     margin-bottom:34px;
-  }
-
-  /* waitlist form */
-  .waitlist-form{
-    display:flex;
-    gap:10px;
-    max-width:440px;
-    margin-bottom:14px;
-  }
-  .waitlist-form input[type=email]{
-    flex:1;
-    padding:16px 18px;
-    border-radius:100px;
-    border:1px solid var(--line-light);
-    background:#fff;
-    font-family:'Inter',sans-serif;
-    font-size:15px;
-    color:var(--ink);
-    outline:none;
-    transition:border-color .2s ease, box-shadow .2s ease;
-  }
-  .waitlist-form input[type=email]:focus{
-    border-color:var(--ink);
-    box-shadow:0 0 0 3px rgba(13,13,17,0.08);
-  }
-  .btn-primary{
-    background:var(--ink);
-    color:var(--paper);
-    border:none;
-    padding:16px 26px;
-    border-radius:100px;
-    font-family:'Inter',sans-serif;
-    font-weight:600;
-    font-size:15px;
-    cursor:pointer;
-    white-space:nowrap;
-    transition:transform .2s ease, background .2s ease;
-  }
-  .btn-primary:hover{ transform:translateY(-1px); background:#000; }
-  .form-note{ font-size:13px; color:var(--paper-muted); }
-  .form-success{
-    display:none;
-    font-size:14.5px;
-    font-weight:600;
-    color:var(--red);
-    padding:14px 0 0;
   }
 
   /* phone frame */
@@ -338,8 +282,6 @@
     color:var(--ink-soft);
     font-size:16.5px;
   }
-  .cta .waitlist-form{ margin:0 auto 14px; }
-  .cta .form-note{ text-align:center; }
 
   /* FOOTER */
   footer{
@@ -380,8 +322,6 @@
     .hero h1{ font-size:38px; }
     .feature h2{ font-size:27px; }
     .privacy .wrap{ grid-template-columns:1fr; }
-    .waitlist-form{ flex-direction:column; }
-    .btn-primary{ width:100%; }
     footer .wrap{ flex-direction:column; align-items:flex-start; }
   }
 
@@ -400,7 +340,6 @@
       <span class="brand-mark"><img src="assets/logo-icon.png" alt="FeeValt logo"></span>
       FeeValt
     </div>
-    <a href="#waitlist" class="nav-cta">Join waitlist</a>
   </div>
 </nav>
 
@@ -410,7 +349,7 @@
     <div class="hero-text">
       <div class="hero-status"><span class="dot"></span> Coming soon to India</div>
       <h1>Stop Paying For<br>What You <em>Forgot</em></h1>
-      <p class="lede">See everything you're paying for. Stop paying twice. Cancel what you don't use — subscriptions and recharge plans, in one place, entirely on your phone.</p>
+      <p class="lede">See everything you're paying for. Stop paying twice. Cancel what you don't use — subscriptions and recharge plans, in one place.</p>
 
       <p class="lede"><strong>Coming soon to the Play Store.</strong></p>
     </div>
@@ -483,15 +422,10 @@
   <div class="wrap">
     <div class="privacy-head">
       <div class="eyebrow on-dark">Privacy, by design</div>
-      <h2>Your data stays right here. Always.</h2>
     </div>
     <div class="privacy-item">
       <h3>No bank linking</h3>
       <p>FeeValt never asks for your bank or card details. You tell it what you pay — nothing is pulled automatically.</p>
-    </div>
-    <div class="privacy-item">
-      <h3>No account required</h3>
-      <p>Nothing leaves this phone unless you tell it to. No sign-up, no cloud sync by default.</p>
     </div>
     <div class="privacy-item">
       <h3>Free. Forever. No subscription.</h3>
@@ -502,7 +436,7 @@
 
 <section class="cta reveal" id="waitlist">
   <div class="wrap">
-    <h2>Be first to know when FeeValt launches.</h2>
+    <h2>FeeValt for Android.</h2>
     <p class="lede"><strong>Coming soon to the Play Store.</strong></p>
   </div>
 </section>
