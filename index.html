@@ -412,12 +412,7 @@
       <h1>Stop Paying For<br>What You <em>Forgot</em></h1>
       <p class="lede">See everything you're paying for. Stop paying twice. Cancel what you don't use — subscriptions and recharge plans, in one place, entirely on your phone.</p>
 
-      <form class="waitlist-form" id="waitlistForm" action="#" method="POST">
-        <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
-        <button type="submit" class="btn-primary">Join waitlist</button>
-      </form>
-      <p class="form-note">No spam. One email when FeeValt is live.</p>
-      <p class="form-success" id="formSuccess">You're on the list. We'll email you at launch.</p>
+      <p class="lede"><strong>Coming soon to the Play Store.</strong></p>
     </div>
 
     <div class="phone-stage">
@@ -508,13 +503,7 @@
 <section class="cta reveal" id="waitlist">
   <div class="wrap">
     <h2>Be first to know when FeeValt launches.</h2>
-    <p class="lede">Join the waitlist — we'll send one email the day it's live on the Play Store.</p>
-    <form class="waitlist-form" id="waitlistForm2" action="#" method="POST">
-      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
-      <button type="submit" class="btn-primary">Join waitlist</button>
-    </form>
-    <p class="form-note">No spam. One email when FeeValt is live.</p>
-    <p class="form-success" id="formSuccess2">You're on the list. We'll email you at launch.</p>
+    <p class="lede"><strong>Coming soon to the Play Store.</strong></p>
   </div>
 </section>
 
@@ -539,26 +528,6 @@
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
-
-  // Waitlist forms — placeholder submit handling.
-  // REPLACE "action" attribute on both <form> tags above with your Formspree
-  // endpoint (https://formspree.io) once you've created one — then this
-  // fetch-based handler will actually deliver emails instead of just
-  // showing the success message.
-  function wireForm(formId, successId){
-    const form = document.getElementById(formId);
-    const success = document.getElementById(successId);
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      // TODO: once Formspree endpoint is set in the form's action attribute,
-      // uncomment the fetch below to actually send the email.
-      // fetch(form.action, { method:'POST', body:new FormData(form), headers:{Accept:'application/json'} });
-      form.style.display = 'none';
-      success.style.display = 'block';
-    });
-  }
-  wireForm('waitlistForm', 'formSuccess');
-  wireForm('waitlistForm2', 'formSuccess2');
 </script>
 
 </body>
