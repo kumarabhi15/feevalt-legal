@@ -214,7 +214,7 @@
 
   <!-- Core commitment callout -->
   <div class="callout">
-    <p><strong>The short version:</strong> Your subscription and plan data stays on your device and never leaves it, except when you explicitly scan an invoice. Using FeeValt does require signing in with your Google account, and your account identity, referral activity, and any rewards you earn are stored on our servers — Sections 2, 3, 6 and 9 below describe exactly what's kept, for how long, and what's removed if you delete your account.</p>
+    <p><strong>The short version:</strong> Your subscription and plan data stays on your device and never leaves it, except when you explicitly scan an invoice. Using FeeValt does require signing in with your Google account, and your account identity, referral activity, and any rewards you earn are stored on our servers — Sections 2, 3, 7 and 10 below describe exactly what's kept, for how long, and what's removed if you delete your account. Free-tier users see ads served by Google AdMob (Section 4); Pro subscribers see none.</p>
   </div>
 
   <!-- 1. Who we are -->
@@ -255,7 +255,7 @@
       <li>Your phone number</li>
       <li>Location data</li>
       <li>Device contacts or call logs</li>
-      <li>Any advertising identifiers (FeeValt shows no ads and includes no ad SDKs)</li>
+      <li>Any advertising identifiers beyond the Android Advertising ID used for ad serving (see Section 4)</li>
     </ul>
     <p>One clarification on the location line above: FeeValt itself never requests, stores, or has access to your location. But network requests made by Firebase Analytics, Crashlytics, and brand-logo lookups reach Google's servers directly, and like any web request they carry your device's IP address. Firebase uses that IP to derive a coarse, non-precise country or region for its own aggregate reporting. FeeValt does not see, store, or receive this information itself.</p>
 
@@ -337,6 +337,14 @@
 
     <div class="flow-card">
       <div class="flow-card-title">
+        Google AdMob (advertising)
+        <span class="badge badge-auto">Automatic, free-tier users only</span>
+      </div>
+      <p>FeeValt displays advertisements to free-tier users through Google AdMob. AdMob may collect your Android Advertising ID, approximate location (derived from your IP address), device information (model, OS version, screen size), and data about your interactions with ads. Pro subscribers do not see advertisements, and no advertising data is collected for them. You can opt out of personalised advertising via Settings → Google → Ads → "Opt out of Ads Personalisation" on your Android device. Google's use of this data is governed by <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google's partner policy</a>.</p>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-card-title">
         Google Play Billing
         <span class="badge badge-auto">Automatic, every app launch</span>
       </div>
@@ -360,9 +368,24 @@
     </div>
   </section>
 
-  <!-- 4. Permissions -->
+  <!-- 4. Advertising -->
   <section>
-    <h2>4. App permissions</h2>
+    <h2>4. Advertising</h2>
+    <p>FeeValt displays advertisements to free-tier users through Google AdMob. AdMob may collect:</p>
+    <ul>
+      <li><strong>Advertising ID</strong> (Android Ad ID)</li>
+      <li><strong>Approximate location</strong> (IP-based, not precise GPS)</li>
+      <li><strong>Device information</strong> (model, OS version, screen size)</li>
+      <li><strong>App usage and ad interaction data</strong> (impressions, taps)</li>
+    </ul>
+    <p>Users can opt out of personalised advertising via <strong>Settings → Google → Ads → Opt out of Ads Personalisation</strong> on their Android device.</p>
+    <p><strong>Pro subscribers do not see advertisements</strong> and no advertising data is collected for them.</p>
+    <p>For more information, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google's partner policy</a>.</p>
+  </section>
+
+  <!-- 5. Permissions -->
+  <section>
+    <h2>5. App permissions</h2>
     <p>FeeValt requests the following Android permissions and only for the stated purpose:</p>
     <ul>
       <li><strong>Notifications</strong>: to deliver renewal and expiry reminders you set up</li>
@@ -370,19 +393,20 @@
       <li><strong>Boot receiver</strong>: so scheduled reminders survive a device reboot</li>
       <li><strong>Internet</strong>: for account sign-in, brand-logo lookups, and, when you use it, invoice scanning via Gemini</li>
       <li><strong>Ignore battery optimisations</strong>: optional, user-triggered from Settings, needed on some Android OEMs (Xiaomi, Realme, Oppo, Vivo) that aggressively kill background processes and would otherwise block reminders</li>
+      <li><strong>Advertising ID</strong>: used by Google AdMob to serve relevant ads to free-tier users (see Section 4). Pro subscribers' Advertising ID is not read</li>
     </ul>
     <p>FeeValt does not request location, camera, microphone, contacts, or broad storage permissions.</p>
   </section>
 
-  <!-- 5. Bundle overlap feature -->
+  <!-- 6. Bundle overlap feature -->
   <section>
-    <h2>5. How the bundle-overlap feature works</h2>
+    <h2>6. How the bundle-overlap feature works</h2>
     <p>FeeValt's core feature compares your subscriptions against your recharge plans to identify services you may be paying for twice. This comparison happens entirely on your device using a dataset bundled inside the app itself. No network request is made for this feature, and no subscription data leaves your phone as part of this analysis.</p>
   </section>
 
-  <!-- 6. Your controls & deletion -->
+  <!-- 7. Your controls & deletion -->
   <section>
-    <h2>6. Your controls and data deletion</h2>
+    <h2>7. Your controls and data deletion</h2>
 
     <h3>Manual export</h3>
     <p>You can export all your data at any time from Settings → "Save to Drive" or "Email backup to myself". The export is a JSON file you save or send wherever you choose. FeeValt does not upload it anywhere.</p>
@@ -416,48 +440,48 @@
     <p>Uninstalling FeeValt removes all local data but does not delete your account. If Android Auto Backup was enabled on your device, a copy of your local data may exist in your Google account; you can delete it through Android's backup settings. To delete your account itself, use "Delete my account" above, or contact us if you've already uninstalled the app.</p>
   </section>
 
-  <!-- 7. Purchases and monetisation -->
+  <!-- 8. Purchases and monetisation -->
   <section>
-    <h2>7. Purchases and monetisation</h2>
-    <p>FeeValt offers a paid upgrade that unlocks unlimited tracking, processed through Google Play Billing as described in Sections 2 and 3. There are no advertisements, no ad SDKs, and we do not sell or share your data with advertisers or data brokers, now or ever. Any purchase you make is handled by Google Play under Google's own terms and privacy policy; we receive only a purchase confirmation linked to your account identifier, never your payment details, which we do not have access to.</p>
+    <h2>8. Purchases and monetisation</h2>
+    <p>FeeValt offers a paid upgrade that unlocks unlimited tracking, processed through Google Play Billing as described in Sections 2 and 3. Free-tier users see advertisements served by Google AdMob (see Section 4); Pro subscribers see no ads. We do not sell or share your data with data brokers, now or ever. Any purchase you make is handled by Google Play under Google's own terms and privacy policy; we receive only a purchase confirmation linked to your account identifier, never your payment details, which we do not have access to.</p>
   </section>
 
-  <!-- 8. Children's privacy -->
+  <!-- 9. Children's privacy -->
   <section>
-    <h2>8. Children's privacy</h2>
+    <h2>9. Children's privacy</h2>
     <p>FeeValt is not directed at children under 18. We do not knowingly collect personal information from anyone under 18. If you believe a child has provided personal information through the app, contact us at <a href="mailto:care@feevalt.com">care@feevalt.com</a> and we will address it promptly.</p>
   </section>
 
-  <!-- 9. Data retention -->
+  <!-- 10. Data retention -->
   <section>
-    <h2>9. Data retention</h2>
-    <p>Data stored only on your device (subscriptions, plans, savings history, and so on) is retained there for as long as you use the app or until you delete it — see Section 6.</p>
-    <p>Data tied to your account is handled separately. Your Google sign-in identity and reward email are retained for as long as your account exists, and removed immediately if you delete it. Referral and purchase records tied to your account are retained while your account is active and, if you delete your account, for up to 90 days afterward (longer in the specific case described in Section 6, where a reward owed to another user hasn't yet been resolved), then permanently deleted. Reward vouchers paid through your account are retained in anonymised form after that period, for bookkeeping, as described in Section 6. Reward voucher notification emails already sent to our own inbox, and our servers' technical logs, are retained on the schedules described in Sections 3 and 6, independent of account deletion.</p>
+    <h2>10. Data retention</h2>
+    <p>Data stored only on your device (subscriptions, plans, savings history, and so on) is retained there for as long as you use the app or until you delete it — see Section 7.</p>
+    <p>Data tied to your account is handled separately. Your Google sign-in identity and reward email are retained for as long as your account exists, and removed immediately if you delete it. Referral and purchase records tied to your account are retained while your account is active and, if you delete your account, for up to 90 days afterward (longer in the specific case described in Section 7, where a reward owed to another user hasn't yet been resolved), then permanently deleted. Reward vouchers paid through your account are retained in anonymised form after that period, for bookkeeping, as described in Section 7. Reward voucher notification emails already sent to our own inbox, and our servers' technical logs, are retained on the schedules described in Sections 3 and 7, independent of account deletion.</p>
   </section>
 
-  <!-- 10. Security -->
+  <!-- 11. Security -->
   <section>
-    <h2>10. Security</h2>
+    <h2>11. Security</h2>
     <p>Your on-device data is stored in a local database (Hive CE). It is not encrypted at the application level. Security relies on Android's standard app sandbox, which restricts access to your data to FeeValt only. Your account data is stored with Firebase (Google Cloud) and access to it is restricted by Firebase's security rules. For invoice scanning, the PDF is transmitted over HTTPS to our relay service and on to Google's API. We recommend keeping your device's operating system up to date.</p>
   </section>
 
-  <!-- 11. Third-party services -->
+  <!-- 12. Third-party services -->
   <section>
-    <h2>11. Third-party services</h2>
+    <h2>12. Third-party services</h2>
     <p>FeeValt's account, referral, and reward-notification features are built on Firebase Authentication, Firestore, and Cloud Functions (all part of Google Cloud, hosted in the asia-south1 region). Invoice scanning uses a separate Google Cloud Function (us-central1) that relays requests to Google's Gemini API. Reward voucher notifications are sent through Zoho Mail. These providers process data on our behalf under their own respective privacy and security terms; we don't sell or share your data with them beyond what's needed to operate FeeValt.</p>
     <p>FeeValt's app includes links to third-party websites (cancellation pages, provider recharge pages). Visiting those sites is subject to their own privacy policies. FeeValt is not responsible for the content or privacy practices of those sites.</p>
     <p>The FeeValt website is hosted on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Pages</a> (GitHub's privacy policy applies to hosting). The domain is managed via <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> (Cloudflare's privacy policy applies to DNS and network traffic).</p>
   </section>
 
-  <!-- 12. Changes -->
+  <!-- 13. Changes -->
   <section>
-    <h2>12. Changes to this policy</h2>
+    <h2>13. Changes to this policy</h2>
     <p>We may update this Privacy Policy as the app evolves. Material changes, particularly any that introduce new data collection or sharing, will be announced in the app's release notes and reflected with an updated effective date at the top of this page. Continued use of the app after such notice constitutes acceptance of the updated policy.</p>
   </section>
 
-  <!-- 13. Contact -->
+  <!-- 14. Contact -->
   <section>
-    <h2>13. Contact</h2>
+    <h2>14. Contact</h2>
     <p>For any questions, concerns, or data requests related to this Privacy Policy, contact:</p>
     <p>
       <strong>Abhishek Kumar</strong><br>
