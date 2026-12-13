@@ -214,7 +214,7 @@
 
   <!-- Core commitment callout -->
   <div class="callout">
-    <p><strong>The short version:</strong> Your subscription and plan data stays on your device and never leaves it, except when you explicitly scan an invoice. Using FeeValt does require signing in with your Google account, and your account identity, referral activity, and any rewards you earn are stored on our servers — Sections 2, 3, 7 and 10 below describe exactly what's kept, for how long, and what's removed if you delete your account. Free-tier users see ads served by Google AdMob (Section 4); Pro subscribers see none.</p>
+    <p><strong>The short version:</strong> Your subscription and plan data is stored on your device in a local database. When you sign in with your Google account, your subscription and plan list is also synced to Google Cloud Firestore so it follows you across devices — Section 2 describes exactly what is stored where. Using FeeValt requires signing in with your Google account, and your account identity, referral activity, and any rewards you earn are stored on our servers — Sections 2, 3, 7 and 10 below describe exactly what's kept, for how long, and what's removed if you delete your account. Free-tier users see ads served by Google AdMob (Section 4); Pro subscribers see none.</p>
   </div>
 
   <!-- 1. Who we are -->
@@ -228,8 +228,8 @@
   <section>
     <h2>2. What data FeeValt collects</h2>
 
-    <h3>Data stored only on your device</h3>
-    <p>All of the following is stored exclusively in an on-device local database. It never leaves your phone unless you choose to export or back it up yourself.</p>
+    <h3>Data stored on your device and synced to the cloud</h3>
+    <p>The following is stored in an on-device local database (Hive CE). When you sign in with your Google account, your subscription and plan list is also stored in Google Cloud Firestore under your unique user ID, so your data follows you across devices. Each user's data is isolated by Firestore security rules so that only that user (and household members they have invited, for shared subscriptions) can read it. Invoice PDFs are never synced — the invoice file path is stripped from every upload, so scanned invoices stay on the device that scanned them.</p>
     <ul>
       <li>Subscription details: service name, amount, currency, billing cycle, renewal date, category</li>
       <li>Recharge and plan details: provider (Airtel, Jio, Vi), plan type, activation date, included OTT benefits</li>
@@ -238,6 +238,7 @@
       <li>Historical monthly spend totals</li>
       <li>Lapsed-plan records: plans removed without renewal</li>
     </ul>
+    <p>If you sign out, the local copy on that device is cleared. Your cloud copy remains intact and is restored when you sign back in. "Delete all my Data" (in Settings) clears both the local copy and the cloud copy; your account stays signed in. "Delete my account" (in Settings) deletes your subscription list, account metadata, and public profile from the cloud, then deletes your sign-in identity — this deletion is permanent (see Section 7 for full details).</p>
 
     <h3>Data associated with your account</h3>
     <p>The first time you open FeeValt, an anonymous account identifier is created for you automatically. You're then required to sign in with your Google account, which links your Google identity to that identifier — there's no way to use FeeValt without completing this step.</p>
