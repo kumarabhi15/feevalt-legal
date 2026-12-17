@@ -210,7 +210,7 @@
     <div class="hero-label">Legal</div>
     <h1 class="hero-title">Privacy Policy</h1>
     <!-- TODO(publish-day): set BOTH "Effective date" and "Last updated" below to the publish day. Left at 26 September 2026 on purpose until then (entry [546]). -->
-    <p class="hero-meta">Effective date: 26 September 2026 &nbsp;·&nbsp; Last updated: 26 September 2026</p>
+    <p class="hero-meta">Effective date: 26 September 2026 &nbsp;·&nbsp; Last updated: 17 December 2026</p>
   </div>
 
   <!-- Core commitment callout -->
@@ -473,7 +473,7 @@
   <!-- 10. Security -->
   <section>
     <h2>10. Security</h2>
-    <p>Your on-device data is stored in a local database (Hive CE). It is not encrypted at the application level. Security relies on Android's standard app sandbox, which restricts access to your data to FeeValt only. Your account data is stored with Firebase (Google Cloud) and access to it is restricted by Firebase's security rules. For invoice scanning, the PDF is transmitted over HTTPS to our relay service and on to Google's API. We recommend keeping your device's operating system up to date.</p>
+    <p>Your on-device data is stored in a local database (Hive CE). All subscription, plan and settings data stored on your device is encrypted at rest using AES-256 encryption. The encryption key is generated per installation and held in the Android Keystore, a hardware-backed secure enclave — FeeValt's own code cannot export or read the raw key. If the Keystore is cleared (e.g. a factory reset), encrypted local data becomes unrecoverable; signing back in restores your subscriptions from the cloud. Security relies on Android's standard app sandbox, which restricts access to your data to FeeValt only. Your account data is stored with Firebase (Google Cloud) and access to it is restricted by Firebase's security rules. For invoice scanning, the PDF is transmitted over HTTPS to our relay service and on to Google's API. We recommend keeping your device's operating system up to date.</p>
   </section>
 
   <!-- 11. Third-party services -->
