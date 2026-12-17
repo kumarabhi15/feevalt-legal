@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delete your FeeValt account</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Self-hosted fonts (entry [505]): Archivo 800 and Inter 400-700, no Google request. -->
+<link href="/assets/fonts/fonts.css" rel="stylesheet">
 <style>
   /* Wallet tokens, so this page reads as FeeValt rather than as a
      third-party form asking for a Google sign-in. Values from
@@ -98,35 +97,38 @@
   <div class="card">
     <h2>What gets deleted</h2>
     <ul>
-      <li><b>Your sign-in</b> — your FeeValt account is removed and you will not be able to
+      <li><b>Your sign-in</b>: your FeeValt account is removed and you will not be able to
         sign in with it again.</li>
-      <li><b>Your reward email</b> — the address any referral voucher would have been sent
+      <li><b>Your reward email</b>: the address any referral voucher would have been sent
         to.</li>
+      <li><b>Any unpaid referral reward of yours</b>: a reward owed to you that hasn't been
+        paid yet is cancelled and will not be paid later.</li>
     </ul>
-    <p><b>The data on your phone is not cleared by deleting your account here.</b> Your
-      subscriptions, recharge plans, savings history and settings stay on the phone as they
-      are. The next time you open FeeValt, it carries on with a new account that is not
-      linked to your Google account, still holding that same data. To clear what's on your
-      phone too, open FeeValt and use <b>Settings → Delete all my Data</b>, or uninstall
-      the app.</p>
+    <p>When you delete your account in the app or on our website, the subscriptions and plans
+      saved to your account, your profile and your sign-in are deleted straight away. If you
+      delete from the website, the list on your phone is cleared the next time you open
+      FeeValt and it can confirm your account is gone.</p>
+    <p><b>The data on your phone:</b> the app clears the same data from your phone when it can
+      confirm your account is gone. This happens the next time you open FeeValt on that
+      phone.</p>
   </div>
 
   <div class="card keep">
     <h2>What we keep, and why</h2>
     <ul>
-      <li><b>Referral, purchase and reward records, for up to 90 days</b> — kept after
+      <li><b>Referral, purchase and reward records, for up to 90 days</b>: kept after
         your account is deleted, primarily so we can investigate potential abuse of the
         referral and reward system, then permanently deleted. They can no longer be linked
         back to a sign-in once your account is gone.</li>
-      <li><b>A referral whose reward is still unpaid</b> — if you were part of a referral
+      <li><b>A referral whose reward is still unpaid</b>: if you were part of a referral
         where a reward to the other person hasn't yet been paid or refunded, the record of
         that referral may be kept slightly longer than 90 days, until that reward reaches a
         final state.</li>
-      <li><b>Reward vouchers paid out through your account</b> — not deleted outright. We
+      <li><b>Reward vouchers paid out through your account</b>: not deleted outright. We
         keep the amount, date and status for our own bookkeeping, with the link to your
         account removed after 90 days.</li>
       <li><b>Purchase history</b> held by Google Play. Deleting your FeeValt account does not
-        cancel a purchase or request a refund — for that, contact Google Play.</li>
+        cancel a purchase or request a refund. For that, contact Google Play.</li>
     </ul>
   </div>
 
@@ -261,9 +263,10 @@ el('btn-delete').addEventListener('click', async () => {
     await signOut(auth).catch(() => {});
     el('step-confirm').classList.add('hidden');
     show('ok', 'Your account has been deleted',
-      'Your FeeValt sign-in and reward email have been removed. The data on '
-      + 'your phone is not affected: to clear it, use Settings → Delete all '
-      + 'my Data in the app, or uninstall FeeValt.');
+      'Your FeeValt sign-in, reward email and the subscriptions and plans '
+      + 'saved to your account have been removed. The list on your phone is '
+      + 'cleared the next time you open FeeValt and it can confirm your '
+      + 'account is gone.');
   } catch (err) {
     // Nothing is deleted unless the call succeeded — the function does the
     // Firestore redaction before removing the sign-in identity, so a failure
