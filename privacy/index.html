@@ -209,7 +209,7 @@
   <div class="hero">
     <div class="hero-label">Legal</div>
     <h1 class="hero-title">Privacy Policy</h1>
-    <p class="hero-meta">Effective date: 17 December 2026 &nbsp;·&nbsp; Last updated: 17 December 2026</p>
+    <p class="hero-meta">Effective date: 17 December 2026 &nbsp;·&nbsp; Last updated: 20 December 2026</p>
   </div>
 
   <!-- Core commitment callout -->
@@ -297,7 +297,7 @@
         <span class="badge badge-opt">Opt-in only</span>
       </div>
       <p>If you tap "Scan an invoice", the PDF you select is sent to Google's Gemini AI service (<code>gemini-3.6-flash</code>) to extract the service name, amount, currency, billing cycle, and renewal date. Nothing else is included in the request: no other subscription data, no account identifier. This happens only when you explicitly trigger it; FeeValt never sends invoices automatically or in the background.</p>
-      <p>When you scan an invoice, the PDF is sent through FeeValt's server in the United States (the relay described above, which keeps our Gemini API credential off your device) to Google's Gemini API, which reads it and returns the details. FeeValt does not store the file and it is not saved to your account. We use Gemini under Google's paid terms: Google does not use this content to improve its products, but it keeps logs of requests and responses for a limited time for policy and legal reasons, and these logs may be stored in any country.</p>
+      <p>When you scan an invoice, the PDF is sent through FeeValt's server in the United States (the relay described above, which keeps our Gemini API credential off your device) to Google's Gemini API, which reads it and returns the details. This relay is designed only to forward the request to Gemini and return Gemini's response, without logging, storing, or retaining the PDF or the extracted result. The Gemini API key used is linked to a Cloud Billing account, which under Google's Gemini API Additional Terms of Service means Google does not use the content of this request to improve its products.</p>
     </div>
 
     <div class="flow-card">
